@@ -13,15 +13,23 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Assemble & verify
         shell: pwsh
         run: |
-          ./build.ps1
-          Get-FileHash .\metalbar.exe -Algorithm SHA256
+          ./build.ps1 -FetchFasm
+          $bins = Get-ChildItem -Recurse -File -Filter *.exe | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' }
+          if (-not $bins) { throw "No built .exe found" }
+          $bins | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            Write-Host "$($_.Name)  $($_.Length) bytes  SHA256=$hash"
+          }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: metalbar-win64
-          path: metalbar.exe
+          path: |
+            **/*.exe
+            !tools/**
+          if-no-files-found: error
