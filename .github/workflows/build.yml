@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble & verify
+        shell: pwsh
+        run: |
+          ./build.ps1
+          Get-FileHash .\metalbar.exe -Algorithm SHA256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metalbar-win64
+          path: metalbar.exe
