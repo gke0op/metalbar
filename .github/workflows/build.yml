@@ -15,13 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Fetch FASM 1.73.35 (OpenSSL)
-        shell: pwsh
+      - name: Fetch FASM 1.73.35
+        shell: bash
         run: |
-          New-Item -ItemType Directory -Force -Path tools\fasm | Out-Null
-          & "C:\Program Files\Git\mingw64\bin\curl.exe" -fsSL -o fasmw17335.zip "https://flatassembler.net/fasmw17335.zip"
-          Expand-Archive -Path fasmw17335.zip -DestinationPath tools\fasm -Force
-          Remove-Item fasmw17335.zip
+          mkdir -p tools/fasm
+          CURL_SSL_BACKEND=openssl curl -fsSL -o fasmw17335.zip "https://flatassembler.net/fasmw17335.zip"
+          unzip -o fasmw17335.zip -d tools/fasm
+          rm -f fasmw17335.zip
 
       - name: Assemble & verify
         shell: pwsh
