@@ -15,10 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Fetch FASM 1.73.35 (OpenSSL)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path tools\fasm | Out-Null
+          & "C:\Program Files\Git\mingw64\bin\curl.exe" -fsSL -o fasmw17335.zip "https://flatassembler.net/fasmw17335.zip"
+          Expand-Archive -Path fasmw17335.zip -DestinationPath tools\fasm -Force
+          Remove-Item fasmw17335.zip
+
       - name: Assemble & verify
         shell: pwsh
         run: |
-          ./build.ps1 -FetchFasm
+          ./build.ps1
           $bins = Get-ChildItem -Recurse -File -Filter *.exe | Where-Object { $_.FullName -notmatch '[\\/]tools[\\/]' }
           if (-not $bins) { throw "No built .exe found" }
           $bins | ForEach-Object {
