@@ -19,12 +19,14 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path tools\fasm | Out-Null
-          node -e "fetch('https://flatassembler.net/fasmw17335.zip').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => require('fs').writeFileSync('fasmw17335.zip', Buffer.from(b)))"
+          node -e "const https=require('https'),fs=require('fs');https.get('https://flatassembler.net/fasmw17335.zip',r=>{if(r.statusCode!==200){console.error('HTTP',r.statusCode);process.exit(1);}r.pipe(fs.createWriteStream('fasmw17335.zip'));}).on('error',e=>{console.error(e);process.exit(1);});"
+          if ($LASTEXITCODE -ne 0) { throw "Download failed" }
           $expected = "8EF871B369638F63D2DF475A64E9F574DA06B601DB5A3FCB8C12654B7BCF5E81"
           $actual = (Get-FileHash fasmw17335.zip -Algorithm SHA256).Hash
           if ($actual -ne $expected) { throw "FASM SHA256 mismatch: $actual" }
           Expand-Archive -Path fasmw17335.zip -DestinationPath tools\fasm -Force
           Remove-Item fasmw17335.zip
+
 
       - name: Assemble & verify
         shell: pwsh
