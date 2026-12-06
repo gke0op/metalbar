@@ -7,6 +7,7 @@
 `Zero CRT` · `Zero COM` · `Zero .NET` · `Zero WMI` · `Zero PDH` · `Zero DirectX` · `Zero Drivers` · `Zero Heap` · `4 Static OS DLLs`
 
 <p>
+  <a href="https://github.com/gke0op/metalbar/actions/workflows/build.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gke0op/metalbar/build.yml?branch=main&style=flat-square&label=CI" /></a>
   <img alt="Size" src="https://img.shields.io/badge/PE64-38.5%20KiB-00d4ff?style=flat-square" />
   <img alt="Assembler" src="https://img.shields.io/badge/x86--64-FASM%201.73-ff9e20?style=flat-square" />
   <img alt="Imports" src="https://img.shields.io/badge/Static%20DLLs-4-44ff88?style=flat-square" />
